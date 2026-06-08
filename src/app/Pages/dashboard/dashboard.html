@@ -1,0 +1,73 @@
+<div class="container m-3">
+  <div class="row">
+    <div class="col-sm-6 mt-2 all-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Total Expenses</h5>
+          <p class="card-text">
+            <b>INR {{ totalExpense }}</b>
+          </p>
+          <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 mt-2 all-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Total Income</h5>
+          <p class="card-text">
+            <b>INR {{ totalIncome }}</b>
+          </p>
+          <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 mt-2 all-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Total Savings</h5>
+          <p class="card-text">
+            <b>INR {{ totalSavings }}</b>
+          </p>
+          <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 mt-2 all-card">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Transactions</h5>
+          <p class="card-text">{{ totalTransaction }}</p>
+          <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (expenses.length > 0) {
+<div class="container mt-4" style="justify-items: center">
+  <h2>Recent Expenses</h2>
+  <table class="table mt-4">
+    <thead class="table-primary text-white">
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Title</th>
+        <th scope="col">Category</th>
+        <th scope="col">Amount</th>
+      </tr>
+    </thead>
+    @for (expense of expenses; track expense.id) {
+    <tbody></tbody>
+    <tr>
+      <th scope="row">{{ expense.date }}</th>
+      <td>{{ expense.title }}</td>
+      <td>{{ expense.category }}</td>
+      <td>{{ expense.amount }}</td>
+    </tr>
+    }
+  </table>
+</div>
+} @else {
+<h3>No Expenses</h3>
+}

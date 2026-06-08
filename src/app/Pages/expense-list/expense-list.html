@@ -1,0 +1,20 @@
+<div class="container align-item-center">
+  <div class="container mt-4" style="justify-items: center">
+    <table class="table table-striped">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Title</th>
+          <th scope="col">Category</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Delete</th>
+        </tr>
+      </thead>
+      @for (expense of expenseList; track expense.id){
+      <tr>
+        <app-expense-item [expense]="expense" (deleteExpense)="deleteExpense($event)"></app-expense-item>
+      </tr>
+      }
+    </table>
+  </div>
+</div>
